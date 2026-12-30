@@ -1,0 +1,15 @@
+{
+  "name": "clashroyale",
+  "version": "1.0.0",
+  "description": "Multiplayer server for the Clash Royale web port: accounts, cloud saves, matchmaking, clans, TV Royale",
+  "type": "module",
+  "private": true,
+  "main": "node.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node node.js",
+    "test": "node test/smoke.js",
+    "deploy": "npx wrangler@4 r2 bucket create clashroyale-webport || echo The bucket is there already && npx wrangler@4 deploy"
+  },
+  "dependencies": { "ws": "^8.18.0" }
+}

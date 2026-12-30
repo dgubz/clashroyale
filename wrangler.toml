@@ -1,0 +1,20 @@
+# The server on your own Cloudflare account:  npx wrangler login  then  npm run deploy
+name = "clashroyale"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+[vars]
+# which websites' game pages may use this server: "*" = any, or "https://a.com, https://b.com"
+CR_ALLOWED_ORIGINS = "*"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "clashroyale"
+
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Lobby"]
